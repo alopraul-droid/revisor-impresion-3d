@@ -90,10 +90,17 @@ def evaluate_fdm(gcode_data, kb, impresora, material) -> list[Finding]:
                     "parametro",
                 ))
 
-    if not gcode_data.has_prime_line:
+    if gcode_data.has_prime_line is False:
         findings.append(Finding(
             ADVERTENCIA,
             "No se detectó línea de purga (prime line) al inicio de la impresión.",
+            "checklist",
+        ))
+    elif gcode_data.has_prime_line is None and gcode_data.uses_firmware_macro:
+        findings.append(Finding(
+            INFORMATIVO,
+            "La purga/preparación inicial parece gestionarse por una macro del firmware "
+            "(ej. Klipper 'START_PRINT') y no es verificable directamente desde el archivo.",
             "checklist",
         ))
 
